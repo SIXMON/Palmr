@@ -15,7 +15,7 @@
 # first so the deps layer caches across source edits.
 
 # === build stage =============================================================
-FROM oven/bun:1-alpine AS builder
+FROM oven/bun:1.4-alpine AS builder
 
 WORKDIR /app/web
 
@@ -32,7 +32,7 @@ ENV NODE_ENV=production
 RUN bun run build
 
 # === runtime stage ===========================================================
-FROM nginx:1.27-alpine AS runner
+FROM nginx:1.30-alpine AS runner
 
 # curl for the healthcheck; the rest of nginx:alpine is already what we need.
 RUN apk add --no-cache curl

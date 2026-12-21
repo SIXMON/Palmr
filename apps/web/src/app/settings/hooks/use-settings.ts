@@ -15,7 +15,10 @@ import { Config, ConfigType, GroupFormData } from "../types";
 
 const createSchemas = () => ({
   settingsSchema: z.object({
-    configs: z.record(z.union([z.string(), z.number()]).transform((val) => String(val))),
+    configs: z.record(
+      z.string(),
+      z.union([z.string(), z.number()]).transform((val) => String(val))
+    ),
   }),
 });
 

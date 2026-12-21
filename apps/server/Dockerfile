@@ -2,7 +2,7 @@
 # Palmr Go backend — multi-stage build, final image is `FROM scratch`.
 #
 # Stages:
-#   builder  — golang:1.23-alpine, downloads modules and produces a single
+#   builder  — golang:1.27-alpine, downloads modules and produces a single
 #              static binary (CGO_ENABLED=0).
 #   tools    — alpine, only here to pull a current ca-certificates bundle
 #              that we copy into scratch.
@@ -15,7 +15,7 @@
 # =============================================================================
 
 # ----- stage 1: build the Go binary -----------------------------------------
-FROM golang:1.23-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 # Build-time dependencies for `go mod download` (git fetches from VCS).
 RUN apk add --no-cache git ca-certificates tzdata
@@ -47,7 +47,7 @@ RUN CGO_ENABLED=0 GOOS=linux \
 # ----- stage 2: collect a CA bundle, a passwd entry, and a prepared /data
 # directory. `FROM scratch` has no shell, so we can't `mkdir` at boot —
 # we ship the directory pre-owned by UID 1001 instead.
-FROM alpine:3.20 AS tools
+FROM alpine:3.25 AS tools
 RUN apk add --no-cache ca-certificates
 RUN echo "palmr:x:1001:1001::/data:/sbin/nologin" > /tmp/passwd
 # Create /tmp/data/{prisma,uploads,temp-uploads} owned by 1001:1001 so the

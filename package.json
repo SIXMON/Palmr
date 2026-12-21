@@ -3,7 +3,7 @@
   "version": "3.3.2-beta",
   "description": "Palmr monorepo with Husky configuration",
   "private": true,
-  "packageManager": "pnpm@10.6.0",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "prepare": "git config core.hooksPath .husky && husky"
   },

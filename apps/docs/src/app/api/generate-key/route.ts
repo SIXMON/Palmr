@@ -15,7 +15,9 @@ export async function GET() {
   try {
     let key = "";
     while (key.length < 64) {
-      key += randomBytes(48).toString("base64").replace(/[^A-Za-z0-9]/g, "");
+      key += randomBytes(48)
+        .toString("base64")
+        .replace(/[^A-Za-z0-9]/g, "");
     }
     return NextResponse.json({ key: key.slice(0, 64) });
   } catch (error) {

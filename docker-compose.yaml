@@ -39,7 +39,7 @@ services:
   # — no TLS config is needed here.
   # ---------------------------------------------------------------------------
   traefik:
-    image: traefik:v3.1
+    image: traefik:v3.8
     container_name: palmr-traefik
     restart: unless-stopped
     command:
@@ -74,7 +74,7 @@ services:
   # vs MinIO's ~150 MB on the same workload.
   # ---------------------------------------------------------------------------
   rustfs:
-    image: rustfs/rustfs:1.0.0-beta.2
+    image: rustfs/rustfs:1.1.0
     container_name: palmr-rustfs
     restart: unless-stopped
     environment:
